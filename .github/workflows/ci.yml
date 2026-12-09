@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate fortune decks and .dat indexes
+        run: python3 scripts/build_fortunes.py --check
+
+      - name: Verify decks with fortune-mod
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fortune-mod
+          for deck in oblique-ed1 oblique-ed2 oblique-ed3 oblique-ed4 oblique-ed5 oblique-all; do
+            out="$(fortune "./$deck")"
+            echo "[$deck] $out"
+            test -n "$out"
+          done
