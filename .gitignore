@@ -1,0 +1,4 @@
+.DS_Store
+/oblique
+__pycache__/
+*.pyc

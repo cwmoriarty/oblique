@@ -1,0 +1,414 @@
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/newsreader-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --table-light: #e5e2da;
+  --table-dark: #111110;
+
+  --accent-light: #2d6a4f;
+  --accent-dark: #74c69d;
+
+  --text-light: #171614;
+  --text-dark: #f1ede4;
+
+  --chrome-light: #5c5850;
+  --chrome-dark: #9c978c;
+
+  --border-strong-light: rgba(23, 22, 20, 0.28);
+  --border-strong-dark: rgba(241, 237, 228, 0.28);
+
+  --libleft-fade-solid-light: rgba(229, 226, 218, 0.96);
+  --libleft-fade-mid-light: rgba(229, 226, 218, 0.72);
+  --libleft-fade-solid-dark: rgba(17, 17, 16, 0.96);
+  --libleft-fade-mid-dark: rgba(17, 17, 16, 0.72);
+
+  /* 1975 uncoated Bristol cardstock face and letterpress ink */
+  --card-paper: #f4f0e6;
+  --card-paper-under: #efeae0;
+  --tactics-paper: #fafaf8;
+  --tactics-paper-under: #f2f2ee;
+  --card-ink: #171614;
+  --card-edge: rgba(23, 22, 20, 0.13);
+
+  /* Realistic 350gsm Bristol deck edges: warm paper pulp core with hairline seams */
+  --stack-shadow-light:
+    1.5px 1.5px 0 #ebe6da,
+    2.5px 2.5px 0 rgba(23, 22, 20, 0.22),
+    4px 4px 0 #e4dfd2,
+    5px 5px 0 rgba(23, 22, 20, 0.20),
+    6.5px 6.5px 0 #ddd7c9,
+    7.5px 7.5px 0 rgba(23, 22, 20, 0.18),
+    9px 9px 0 #d5cfc1,
+    10px 12px 22px rgba(23, 22, 20, 0.15),
+    16px 26px 48px rgba(23, 22, 20, 0.11);
+
+  --stack-shadow-dark:
+    1.5px 1.5px 0 #d6d1c6,
+    2.5px 2.5px 0 #181816,
+    4px 4px 0 #aca79c,
+    5px 5px 0 #161614,
+    6.5px 6.5px 0 #827e75,
+    7.5px 7.5px 0 #141413,
+    9px 9px 0 #5c5952,
+    12px 15px 32px rgba(0, 0, 0, 0.55),
+    18px 32px 60px rgba(0, 0, 0, 0.45);
+
+  --table: var(--table-light);
+  --accent: var(--accent-light);
+  --text: var(--text-light);
+  --chrome: var(--chrome-light);
+  --border-strong: var(--border-strong-light);
+  --libleft-fade-solid: var(--libleft-fade-solid-light);
+  --libleft-fade-mid: var(--libleft-fade-mid-light);
+  --stack-shadow: var(--stack-shadow-light);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  color-scheme: light dark;
+
+  @media (prefers-color-scheme: dark) {
+    --table: var(--table-dark);
+    --accent: var(--accent-dark);
+    --text: var(--text-dark);
+    --chrome: var(--chrome-dark);
+    --border-strong: var(--border-strong-dark);
+    --libleft-fade-solid: var(--libleft-fade-solid-dark);
+    --libleft-fade-mid: var(--libleft-fade-mid-dark);
+    --stack-shadow: var(--stack-shadow-dark);
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --table: light-dark(var(--table-light), var(--table-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --text: light-dark(var(--text-light), var(--text-dark));
+    --chrome: light-dark(var(--chrome-light), var(--chrome-dark));
+    --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+    --libleft-fade-solid: light-dark(var(--libleft-fade-solid-light), var(--libleft-fade-solid-dark));
+    --libleft-fade-mid: light-dark(var(--libleft-fade-mid-light), var(--libleft-fade-mid-dark));
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-block-size: 100%;
+}
+
+body {
+  background: var(--table);
+  color: var(--card-ink);
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.table {
+  min-block-size: 100dvh;
+  padding:
+    max(1.5rem, env(safe-area-inset-top, 0px))
+    max(1.5rem, env(safe-area-inset-right, 0px))
+    max(4.75rem, env(safe-area-inset-bottom, 0px))
+    max(1.5rem, env(safe-area-inset-left, 0px));
+  display: grid;
+  place-items: center;
+}
+
+/* Vintage 1975 landscape card (9 x 7 cm) scaled to ~66% of the viewport */
+.deck {
+  position: relative;
+  inline-size: min(100%, max(66vw, 24rem), calc((100dvh - 7.5rem) * 9 / 7));
+  min-block-size: 0;
+  container-type: inline-size;
+}
+
+/* Layered paper deck thickness beneath the active card */
+.deck-stack {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  background: var(--card-paper-under);
+  box-shadow: var(--stack-shadow);
+  pointer-events: none;
+}
+
+/* Interactive card — stays completely stationary; only its prompt fades quickly */
+.card {
+  position: relative;
+  z-index: 1;
+  display: block;
+  inline-size: 100%;
+  min-block-size: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  cursor: pointer;
+  user-select: none;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card:focus-visible,
+.sound-btn:focus-visible,
+.libleft a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* In-flow face so text never clips at 200% zoom or WCAG 1.4.12 text spacing */
+.card-face {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  inline-size: 100%;
+  aspect-ratio: 9 / 7;
+  min-block-size: 100%;
+  padding: 10% 10.5%;
+  border-radius: 3px;
+  background: var(--card-paper);
+  border: 1px solid var(--card-edge);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 1px 2px rgba(0, 0, 0, 0.08);
+  text-align: start;
+}
+
+/* Optical-size letterpress serif, flush left, dynamically scaled per card */
+.card-prompt {
+  display: block;
+  inline-size: 100%;
+  font-family: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-optical-sizing: auto;
+  font-size: calc(clamp(1.35rem, 1rem + 2.2vw, 3.35rem) * var(--card-scale, 1));
+  font-size-adjust: from-font;
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--card-ink);
+  text-wrap: balance;
+  text-box: trim-both cap alphabetic;
+  overflow-wrap: break-word;
+  opacity: 1;
+}
+
+@supports (font-size: 1cqi) {
+  .card-prompt {
+    font-size: calc(clamp(1.35rem, 0.85rem + 4.4cqi, 3.35rem) * var(--card-scale, 1));
+  }
+}
+
+/* Rounded white studio card for /tactics/ */
+.deck--tactics .deck-stack,
+.card--tactics,
+.card--tactics .card-face {
+  border-radius: clamp(10px, 1.4vw, 18px);
+}
+
+.deck--tactics .deck-stack {
+  background: var(--tactics-paper-under);
+}
+
+.card--tactics .card-face {
+  background: var(--tactics-paper);
+}
+
+.card--tactics .card-prompt {
+  white-space: pre-line;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card-prompt {
+    transition: opacity 95ms ease-out;
+  }
+  .card-prompt.is-fading {
+    opacity: 0;
+  }
+}
+
+/* Whisper-quiet corner ambient sound toggle (WCAG 1.4.2 audio control) */
+.sound-btn {
+  position: fixed;
+  inset-block-end: max(10px, env(safe-area-inset-bottom, 0px));
+  inset-inline-end: max(10px, env(safe-area-inset-right, 0px));
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 36px;
+  min-block-size: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--chrome);
+  opacity: 0.68;
+  cursor: pointer;
+  transition: opacity 150ms ease-out, color 150ms ease-out;
+}
+
+@media (pointer: coarse) {
+  .sound-btn {
+    min-inline-size: 44px;
+    min-block-size: 44px;
+  }
+}
+
+.sound-btn:hover,
+.sound-btn:focus-visible {
+  opacity: 1;
+  color: var(--accent);
+}
+
+.sound-btn[aria-pressed="true"] .icon-off,
+.sound-btn[aria-pressed="false"] .icon-on {
+  display: none;
+}
+
+/* cwmoriarty ecosystem bottom-left libleft signature */
+.libleft {
+  position: fixed;
+  left: max(10px, env(safe-area-inset-left, 0px));
+  bottom: max(10px, env(safe-area-inset-bottom, 0px));
+  z-index: 50;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 2px 4px;
+  line-height: 1.2;
+  color: var(--text);
+  isolation: isolate;
+}
+
+.libleft-brand,
+.libleft-updated {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  text-shadow:
+    0 0 2px var(--libleft-fade-solid),
+    0 0 5px var(--libleft-fade-solid),
+    0 0 8px var(--libleft-fade-mid);
+}
+
+.libleft-brand::before,
+.libleft-updated::before {
+  content: "";
+  position: absolute;
+  inset: -2px -5px;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 6px;
+  background: radial-gradient(
+    ellipse at center,
+    var(--libleft-fade-solid) 35%,
+    var(--libleft-fade-mid) 72%,
+    transparent 100%
+  );
+}
+
+.libleft-brand {
+  font-family: var(--font-sans);
+  font-size: large;
+}
+
+.libleft-brand a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--border-strong);
+}
+
+.libleft-brand a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.libleft-updated {
+  inline-size: 100%;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--chrome);
+  text-decoration: none;
+}
+
+.libleft-updated:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (forced-colors: active) {
+  .card-face,
+  .deck-stack {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+  .sound-btn,
+  .libleft,
+  .libleft a {
+    color: ButtonText;
+    opacity: 1;
+  }
+}
+
+/* Print the current card at authentic 9 x 7 cm physical size */
+@media print {
+  body {
+    background: #ffffff;
+  }
+  .table {
+    min-block-size: auto;
+    padding: 0;
+  }
+  .deck {
+    inline-size: 90mm;
+  }
+  .deck-stack,
+  .sound-btn,
+  .libleft {
+    display: none !important;
+  }
+  .card-face {
+    background: #ffffff;
+    border: 0.5pt solid #999999;
+    box-shadow: none;
+  }
+  .card-prompt {
+    --card-scale: 1 !important;
+    font-size: 11pt !important;
+    line-height: 1.28;
+  }
+}

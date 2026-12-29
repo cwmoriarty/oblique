@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Field Deck</title>
+  <meta name="description" content="Pull a card.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#e5e2da" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://dilemmas.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dilemmas.app/">
+  <meta property="og:title" content="Field Deck">
+  <meta property="og:description" content="Pull a card.">
+  <meta property="og:image" content="https://dilemmas.app/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A plain off-white letterpress prompt card resting on a dark studio table">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Field Deck">
+  <meta name="twitter:description" content="Pull a card.">
+  <meta name="twitter:image" content="https://dilemmas.app/og-card.png">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="preload" href="./fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="table">
+    <h1 class="visually-hidden">Field Deck</h1>
+
+    <div class="deck" id="deck">
+      <div class="deck-stack" aria-hidden="true"></div>
+
+      <button type="button" class="card" id="card" aria-describedby="card-hint">
+        <span class="card-face">
+          <span class="card-prompt" id="card-prompt"><noscript>Cut the opening third and begin where the tension starts</noscript></span>
+        </span>
+      </button>
+    </div>
+
+    <button type="button" class="sound-btn" id="sound-toggle" aria-label="Ambient sound" aria-pressed="false">
+      <svg class="icon-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+      <svg class="icon-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>
+    </button>
+
+    <p class="visually-hidden" id="card-hint">Click, tap, swipe, or press Space to pull the next card. Press Left Arrow for the previous card, or M to toggle ambient sound.</p>
+    <p class="visually-hidden" id="live-prompt" role="status" aria-live="polite" aria-atomic="true"></p>
+  </main>
+
+  <footer class="libleft">
+    <div class="libleft-brand">👨‍💻 <a href="https://cwmoriarty.com">cwmoriarty.com</a></div>
+    <a class="libleft-updated" href="https://github.com/cwmoriarty/oblique/commits/master" target="_blank" rel="noopener noreferrer"><span>Updated</span> <span class="tabular">2026-12-28 21:35</span></a>
+  </footer>
+
+  <script src="./deck-data.js"></script>
+  <script src="./ambient.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

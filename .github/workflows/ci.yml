@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build native C engine
+        run: cc -O3 -std=c11 -Wall -Wextra -Werror -o oblique src/oblique.c
+
+      - name: Validate CC0 decks, .dat sync, and zero cross-deck overlap
+        run: |
+          ./oblique --check field-deck tactics-deck
+          python3 scripts/build_fortunes.py --check
+
+      - name: Benchmark native C engine
+        run: ./oblique --bench field-deck 5000000
+
+      - name: Verify decks with fortune-mod and native CLI
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fortune-mod
+          for deck in field-deck tactics-deck; do
+            out="$(fortune "./$deck")"
+            cout="$(./oblique "./$deck")"
+            echo "[$deck] $out"
+            test -n "$out"
+            test -n "$cout"
+          done
