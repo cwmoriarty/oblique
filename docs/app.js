@@ -4,9 +4,11 @@
   var cards = window.TACTICS_DECK || window.FIELD_DECK || [];
   if (!cards.length) return;
 
+  var elDeck = document.getElementById('deck');
   var elCard = document.getElementById('card');
   var elFace = elCard ? elCard.querySelector('.card-face') : null;
   var elPrompt = document.getElementById('card-prompt');
+  var elCopyStatus = document.getElementById('copy-status');
   var elLive = document.getElementById('live-prompt');
   var elSound = document.getElementById('sound-toggle');
 
@@ -18,6 +20,8 @@
   var history = [];
   var pos = -1;
   var fadeTimer = null;
+  var copyTimer = null;
+  var lastCopyMessage = '';
   var userMuted = false;
 
   try {
@@ -247,8 +251,43 @@
     swiping = false;
   });
 
+  function reportCopy(ok) {
+    if (!elDeck || !elCopyStatus) return;
+    clearTimeout(copyTimer);
+    elDeck.removeAttribute('data-copied');
+    elDeck.removeAttribute('data-failed');
+    var msg = ok ? 'Copied' : 'Copy failed';
+    if (msg === lastCopyMessage) msg += '\u00A0';
+    lastCopyMessage = msg;
+    elCopyStatus.textContent = '';
+    void elDeck.offsetWidth;
+    elDeck.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+    requestAnimationFrame(function () {
+      elCopyStatus.textContent = msg;
+    });
+    copyTimer = setTimeout(function () {
+      elDeck.removeAttribute('data-copied');
+      elDeck.removeAttribute('data-failed');
+      elCopyStatus.textContent = '';
+    }, 1400);
+  }
+
+  function copyText(text) {
+    if (!text) return;
+    if (!navigator.clipboard || !navigator.clipboard.writeText) {
+      reportCopy(false);
+      return;
+    }
+    navigator.clipboard.writeText(text).then(function () {
+      reportCopy(true);
+    }, function () {
+      reportCopy(false);
+    });
+  }
+
   elCard.addEventListener('click', function () {
     if (suppressClick) return;
+    copyText(formatTypo(cards[history[pos]]));
     pull();
   });
 
@@ -278,6 +317,7 @@
     if (e.clipboardData) {
       e.preventDefault();
       e.clipboardData.setData('text/plain', formatTypo(cards[history[pos]]));
+      reportCopy(true);
     }
   });
 

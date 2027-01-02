@@ -1,4 +1,4 @@
-const CACHE = 'field-deck-v14';
+const CACHE = 'field-deck-v15';
 const ASSETS = [
   './',
   './index.html',

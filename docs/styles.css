@@ -249,6 +249,38 @@ body {
   .card-prompt.is-fading {
     opacity: 0;
   }
+  .copy-status {
+    transition: opacity 160ms ease-out, transform 160ms ease-out;
+  }
+}
+
+/* Brief copy status indicator (live region kept in accessibility tree via opacity) */
+.copy-status {
+  position: absolute;
+  inset-block-start: calc(100% + 16px);
+  inset-inline-start: 50%;
+  transform: translate(-50%, 4px);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: var(--chrome);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.deck[data-copied] .copy-status,
+.deck[data-failed] .copy-status {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-status {
+    transform: translateX(-50%);
+    transition: opacity 120ms ease-out;
+  }
 }
 
 /* Whisper-quiet corner ambient sound toggle (WCAG 1.4.2 audio control) */
@@ -398,7 +430,8 @@ body {
   }
   .deck-stack,
   .sound-btn,
-  .libleft {
+  .libleft,
+  .copy-status {
     display: none !important;
   }
   .card-face {
